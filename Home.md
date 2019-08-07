@@ -21,7 +21,7 @@ var loader = new FormLoader();
 
 Form form;
 using (var stream = File.OpenRead("form.xml"))
-    form = loader.LoadForm(stream);
+    form = await loader.LoadForm(stream);
 ```
 
 ### Rendering bitmaps
