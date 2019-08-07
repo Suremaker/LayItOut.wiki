@@ -1,9 +1,12 @@
+
 * [Alignment](#alignment)
+* [AssetSource](#assetsource)
 * [Border](#border)
 * [BorderRadius](#borderradius)
 * [FontInfo](#fontinfo)
 * [FontInfoStyle](#fontinfostyle)
 * [HorizontalAlignment](#horizontalalignment)
+* [ImageScaling](#imagescaling)
 * [SizeMode](#sizemode)
 * [SizeUnit](#sizeunit)
 * [Spacer](#spacer)
@@ -19,6 +22,11 @@ Specifies vertical and horizontal alignment.
 
 * `center` (centered horizontally and vertically)
 * `[vertical] [horizontal]` (explicit alignments)
+
+
+## AssetSource
+
+Asset source.
 
 
 ## Border
@@ -64,6 +72,12 @@ Enum values: `Regular`, `Bold`, `Italic`, `Underline`, `Strikeout`
 ## HorizontalAlignment
 
 Enum values: `Left`, `Center`, `Right`
+
+## ImageScaling
+
+Image scaling options.
+
+Enum values: `None`, `Fill`, `Uniform`
 
 ## SizeMode
 
