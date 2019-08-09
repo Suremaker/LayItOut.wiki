@@ -1,4 +1,3 @@
-
 * [Alignment](#alignment)
 * [AssetSource](#assetsource)
 * [Border](#border)
