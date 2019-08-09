@@ -1,18 +1,18 @@
 * IComponent
-** [Component](#component)
-** [Image](#image)
-** [Label](#label)
-** [Link](#link)
+  * [Component](#component)
+  * [Image](#image)
+  * [Label](#label)
+  * [Link](#link)
 
 * IWrappingComponent
-** [Panel](#panel)
-** [Viewport](#viewport)
+  * [Panel](#panel)
+  * [Viewport](#viewport)
 
 * IContainer
-** [HBox](#hbox)
-** [Stack](#stack)
-** [TextBox](#textbox)
-** [VBox](#vbox)
+  * [HBox](#hbox)
+  * [Stack](#stack)
+  * [TextBox](#textbox)
+  * [VBox](#vbox)
 
 ## IComponent
 
