@@ -29,89 +29,103 @@ A generic component that can have dimensions and specified alignment.
 
 It is a base class for all components. It allows specifying dimensions like `Width` and `Height` as well as `Alignment` that is used when rendering space is bigger than component dimensions.
 
+#### Component Width and Height
+
 The `Width` and `Height` controls the component dimensions on the layout.
 
 They can be **absolute values**, where component will take the specified size regardless of it's content:
 ```xml
 <Form>
-  <HBox Width="400" Height="100">
-    <Label Text="Hi Bob! How are you my friend?" Width="60" Height="30" Font="Calibri;15"/>
-    <Panel Width="40" Height="40" BackgroundColor="red"><Label Text="X" Font="Calibri;15"/></Panel>
-    <Panel Width="30" Height="30" BackgroundColor="blue"><Label Text="Y" Font="Calibri;15"/></Panel>
-  </HBox>
+  <Panel Width="200" Height="200" BackgroundColor="red">
+    <Panel Width="100" Height="150" BackgroundColor="green">
+      <Label Width="60" Height="100" Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+    </Panel>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_1.png](assets/Component_snippet_1.png)
 
 
-They can be not specified or just **-**, so component will take the minimum required size to render it's content:
+They can be not specified or just `-`, so component will take the minimum required size to render it's content:
 ```xml
 <Form>
-  <HBox>
-    <Label Text="Hi Bob! How are you my friend?" Width="-" Height="-" Font="Calibri;15"/>
-    <Panel BackgroundColor="red"><Label Text="X" Font="Calibri;15"/></Panel>
-    <Panel BackgroundColor="blue"><Label Text="Y" Font="Calibri;15"/></Panel>
-  </HBox>
+  <Panel Width="-" Height="-" BackgroundColor="red">
+    <Panel BackgroundColor="green">
+      <Label Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+    </Panel>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_2.png](assets/Component_snippet_2.png)
 
 
+*In this case the red panel is not visible as it's entire content is taken by child panel.*
+
 They can be mixed as well:
 ```xml
 <Form>
-  <HBox Width="400">
-    <Label Text="Hi Bob! How are you my friend?" Width="60" Height="-" Font="Calibri;15"/>
-    <Panel BackgroundColor="red" Height="40"><Label Text="X" Font="Calibri;15"/></Panel>
-    <Panel BackgroundColor="blue" Width="60"><Label Text="Y" Font="Calibri;15"/></Panel>
-  </HBox>
+  <Panel Width="-" Height="200" BackgroundColor="red">
+    <Panel Width="80" BackgroundColor="green">
+      <Label Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+    </Panel>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_3.png](assets/Component_snippet_3.png)
 
 
-Finally, they can be ** * **, so component would take remaining available space:
+Finally, they can be `*`, so component would take remaining available space:
 ```xml
 <Form>
-  <HBox Width="400">
-    <Label Text="Hi Bob! How are you my friend?" Width="60" Font="Calibri;15"/>
-    <Panel BackgroundColor="red" Width="*" Height="*"><Label Text="X" Font="Calibri;15"/></Panel>
-    <Panel BackgroundColor="blue"><Label Text="Y" Font="Calibri;15"/></Panel>
-  </HBox>
+  <Panel Width="400" Height="100" BackgroundColor="red">
+    <Panel BackgroundColor="green" Width="*">
+      <Label Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+    </Panel>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_4.png](assets/Component_snippet_4.png)
 
+
+#### Component Alignment
 
 The `Alignment` property controls how the component should be placed within the container if it's size is smaller than available place.
 By default it will be aligned top-left, but it can be changed:
 
 ```xml
 <Form>
-  <HBox Width="400">
-    <Label Text="Hi Bob! How are you my friend?" Width="60" Font="Calibri;15"/>
-    <Panel BackgroundColor="red" Width="*" Height="40" Alignment="center">
-      <Label Text="X" Alignment="bottom center" Font="Calibri;15"/>
+  <Panel Width="300" Height="200">
+    <Panel Width="200" Height="150" Alignment="bottom right" BackgroundColor="red">
+      <Panel Width="100" Height="130" Alignment="center left" BackgroundColor="green">
+        <Label Width="60" Height="80" Alignment="bottom center" Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+      </Panel>
     </Panel>
-    <Panel BackgroundColor="blue" Alignment="bottom left" Width="50" Height="40">
-      <Label Text="Y" Alignment="top right" Font="Calibri;15"/>
-    </Panel>
-  </HBox>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_5.png](assets/Component_snippet_5.png)
 
 
+#### When component is too big
+
+It may happen that component dimensions are bigger than the container space. In such situation the content will be clipped as the library will try to not allow content overlaying outside of allowed dimensions.
+
 ```xml
 <Form>
-  <VBox Width="60">
-    <Panel BackgroundColor="red" Width="40" Height="40" Alignment="top left" />
-    <Panel BackgroundColor="green" Width="40" Height="40" Alignment="top center" />
-    <Panel BackgroundColor="blue" Width="40" Height="40" Alignment="top right" />
-  </VBox>
+  <Panel Width="80" Height="120" BackgroundColor="red">
+    <Panel Width="100" Height="100" Alignment="center left" BackgroundColor="green">
+      <Label Width="100" Height="60" Text="Hi Bob! How are you my friend?" Font="Calibri;15" TextColor="white"/>
+    </Panel>
+  </Panel>
 </Form>
 ```
 ![Component_snippet_6.png](assets/Component_snippet_6.png)
+
+
+#### Other cases
+
+While the `Component` itself is generally useless except the scenario where it is needed to introduce spaces between other components - please [HBox](#hbox) and [VBox](#vbox) containers for details.
+### Component members
 
 
 |Member|Type|Default value|Description|
@@ -127,6 +141,8 @@ Implements: `IComponent`
 An image component allowing to include images in the layout.
 
 When loaded via `FormLoader`, the images are resolved via `AssetLoader` instance.
+
+### Image members
 
 
 |Member|Type|Default value|Description|
@@ -198,6 +214,8 @@ The `TextContinuation` is useful if label is being used within a `TextBox` compo
 ```
 ![Label_snippet_4.png](assets/Label_snippet_4.png)
 
+### Label members
+
 
 |Member|Type|Default value|Description|
 |--|--|--|--|
@@ -233,6 +251,8 @@ The link is a label that allows specifying `Uri` of the link, that would be incl
 ![Link_snippet_1.png](assets/Link_snippet_1.png)
 
 
+### Link members
+
 
 |Member|Type|Default value|Description|
 |--|--|--|--|
@@ -259,6 +279,8 @@ Implements: `IWrappingComponent`
 
 A panel component that can have margin, border, padding, background color and hold inner component.
 
+### Panel members
+
 
 |Member|Type|Default value|Description|
 |--|--|--|--|
@@ -276,6 +298,8 @@ A panel component that can have margin, border, padding, background color and ho
 Implements: `IWrappingComponent`
 
 A generic component that can have dimensions and specified alignment.
+
+### Viewport members
 
 
 |Member|Type|Default value|Description|
@@ -300,6 +324,8 @@ A container that will lay-out it's children horizontally, one next to the other.
 
 When measured, it will take a size to fit all it's children.
 
+### HBox members
+
 
 |Member|Type|Default value|Description|
 |--|--|--|--|
@@ -316,6 +342,8 @@ A container that will lay-out it's children one on top of the other, where the l
 
 When measured, it will take a size to fit all it's children.
 
+### Stack members
+
 
 |Member|Type|Default value|Description|
 |--|--|--|--|
@@ -330,6 +358,8 @@ Implements: `IContainer`
 Text box container allowing to lay-out text composed of various size/font/color text and link blocks.
 
 The container can hold multiple instances of **Label** or **Link** components.
+
+### TextBox members
 
 
 |Member|Type|Default value|Description|
@@ -346,6 +376,8 @@ Implements: `IContainer`
 A container that will lay-out it's children vertically, one above the other.
 
 When measured, it will take a size to fit all it's children.
+
+### VBox members
 
 
 |Member|Type|Default value|Description|
