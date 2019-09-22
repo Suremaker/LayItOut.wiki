@@ -437,6 +437,48 @@ Implements: `IWrappingComponent`
 
 A generic component that can have dimensions and specified alignment.
 
+**Sample usage:**
+
+The use case is to display only a part of the bigger component, allowing to clip it from any side.
+
+```xml
+<Form>
+  <VBox>
+    <Viewport Width="300" Height="300" ContentAlignment="top left">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+    <Viewport Width="300" Height="300" ContentAlignment="bottom right">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+    <Viewport Width="300" Height="300" ContentAlignment="center">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+  </VBox>
+</Form>
+```
+![Viewport_snippet_1.png](assets/Viewport_snippet_1.png)
+
+
+It also allows to specify clip margins:
+
+```xml
+<Form>
+  <VBox>
+    <Viewport Width="300" Height="300" ContentAlignment="bottom right" ClipMargin="0">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+    <Viewport Width="300" Height="300" ContentAlignment="bottom right" ClipMargin="50">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+    <Viewport Width="300" Height="300" ContentAlignment="bottom right" ClipMargin="0 0 150 50">
+      <Image Src="image.png" Width="600" Scaling="Uniform" />
+    </Viewport>
+  </VBox>
+</Form>
+```
+![Viewport_snippet_2.png](assets/Viewport_snippet_2.png)
+
+
 ### Viewport members
 
 
@@ -588,6 +630,62 @@ Implements: `IContainer`
 Text box container allowing to lay-out text composed of various size/font/color text and link blocks.
 
 The container can hold multiple instances of **Label** or **Link** components.
+
+**Sample usage:**
+
+The following example presents how to combine text having multiple colors, fonts and contains links, while `TextAlignment` allows to control how to layout the text within the line:
+
+```xml
+<Form>
+  <VBox>
+    <TextBox Width="250">
+      <Label Font="Calibri;30;bold" TextColor="green" Text="Hello!&#10;" />
+      <Label Font="Calibri;20" TextColor="black" Text="Hello my dear"/>
+      <Label Font="Calibri;20;bold" TextColor="green" Text="friend"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="." />
+      <Label Font="Calibri;20" TextColor="black"
+        Text="It's a long time since we spoke. Did you see my new" />
+      <Link Font="Calibri;20" TextColor="blue" Text="project"
+        Uri="https://github.com/Suremaker/LayItOut"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="?" />
+    </TextBox>
+    <TextBox Width="250" TextAlignment="right" >
+      <Label Font="Calibri;30;bold" TextColor="green" Text="Hello!&#10;" />
+      <Label Font="Calibri;20" TextColor="black" Text="Hello my dear"/>
+      <Label Font="Calibri;20;bold" TextColor="green" Text="friend"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="." />
+      <Label Font="Calibri;20" TextColor="black"
+        Text="It's a long time since we spoke. Did you see my new" />
+      <Link Font="Calibri;20" TextColor="blue" Text="project"
+        Uri="https://github.com/Suremaker/LayItOut"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="?" />
+    </TextBox>
+    <TextBox Width="250" TextAlignment="justify" >
+      <Label Font="Calibri;30;bold" TextColor="green" Text="Hello!&#10;" />
+      <Label Font="Calibri;20" TextColor="black" Text="Hello my dear"/>
+      <Label Font="Calibri;20;bold" TextColor="green" Text="friend"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="." />
+      <Label Font="Calibri;20" TextColor="black"
+        Text="It's a long time since we spoke. Did you see my new" />
+      <Link Font="Calibri;20" TextColor="blue" Text="project"
+        Uri="https://github.com/Suremaker/LayItOut"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="?" />
+    </TextBox>
+    <TextBox Width="250" TextAlignment="center" >
+      <Label Font="Calibri;30;bold" TextColor="green" Text="Hello!&#10;" />
+      <Label Font="Calibri;20" TextColor="black" Text="Hello my dear"/>
+      <Label Font="Calibri;20;bold" TextColor="green" Text="friend"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="." />
+      <Label Font="Calibri;20" TextColor="black"
+        Text="It's a long time since we spoke. Did you see my new" />
+      <Link Font="Calibri;20" TextColor="blue" Text="project"
+        Uri="https://github.com/Suremaker/LayItOut"/>
+      <Label Font="Calibri;20" TextColor="black" TextContinuation="true" Text="?" />
+    </TextBox>
+  </VBox>
+</Form>
+```
+![TextBox_snippet_1.png](assets/TextBox_snippet_1.png)
 
 ### TextBox members
 
