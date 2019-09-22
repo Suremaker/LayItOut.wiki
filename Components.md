@@ -438,7 +438,7 @@ HBox lays out the inner components horizontally from left to right:
 ![HBox_snippet_1.png](assets/HBox_snippet_1.png)
 
 
-By default, the HBox will try to expand to accommodate it's all components. If it's smaller than required size, it will clip the components from the right:
+By default, the HBox will try to expand to accommodate it's all components. If it's smaller than required size, it will clip the components from the bottom-right:
 ```xml
 <Form>
   <HBox Width="85" Height="35">
@@ -497,7 +497,7 @@ In the sample below, each label has different width, but all of them are expande
 
 ```xml
 <Form>
-  <HBox Width="200" Height="80">
+  <HBox Width="400">
     <Panel Width="*" BackgroundColor="red">
       <Label Text="Hello" Font="Calibri;20" TextColor="white" />
     </Panel>
@@ -564,6 +564,98 @@ Implements: `IContainer`
 A container that will lay-out it's children vertically, one above the other.
 
 When measured, it will take a size to fit all it's children.
+
+**Sample usage:**
+
+### Basic VBox usage
+
+VBox lays out the inner components vertically from top to bottom:
+
+```xml
+<Form>
+  <VBox>
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
+  </VBox>
+</Form>
+```
+![VBox_snippet_1.png](assets/VBox_snippet_1.png)
+
+
+By default, the VBox will try to expand to accommodate it's all components. If it's smaller than required size, it will clip the components from the bottom-right:
+```xml
+<Form>
+  <VBox Width="35" Height="85">
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
+  </VBox>
+</Form>
+```
+![VBox_snippet_2.png](assets/VBox_snippet_2.png)
+
+
+If it is bigger than required size, it will lay the components as is:
+```xml
+<Form>
+  <VBox Width="80" Height="200">
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
+  </VBox>
+</Form>
+```
+![VBox_snippet_3.png](assets/VBox_snippet_3.png)
+
+
+The `ContentAlignment` allows to control vertical alignment of the components, allowing to align them bottom as well:
+```xml
+<Form>
+  <VBox Width="80" Height="200" ContentAlignment="bottom" >
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
+  </VBox>
+</Form>
+```
+![VBox_snippet_4.png](assets/VBox_snippet_4.png)
+
+
+It honors components with `unlimited size`, distributing it evenly between all of them:
+```xml
+<Form>
+  <VBox Height="200">
+    <Panel Width="40" Height="*" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="*" BackgroundColor="blue" />
+  </VBox>
+</Form>
+```
+![VBox_snippet_5.png](assets/VBox_snippet_5.png)
+
+
+### Advanced VBox usage
+
+The distribution of components with `unlimited` size works the way that first the desired component size is obtained and only then any remaining space is distributed evenly between all participating components.
+In the sample below, each label has different height, but all of them are expanded by the same space:
+
+```xml
+<Form>
+  <VBox Width="80" Height="300">
+    <Panel Width="*" Height="*" BackgroundColor="red">
+      <Label Text="Hello" Font="Calibri;20" TextColor="white" />
+    </Panel>
+    <Panel Width="*" Height="*" BackgroundColor="green">
+      <Label Text="How are you?" Font="Calibri;20" TextColor="white" />
+    </Panel>
+    <Panel Width="*" Height="*" BackgroundColor="blue">
+      <Label Text="Have a nice day, won't you agree?" Font="Calibri;20" TextColor="white" />
+    </Panel>
+  </VBox>
+</Form>
+```
+![VBox_snippet_6.png](assets/VBox_snippet_6.png)
 
 ### VBox members
 
