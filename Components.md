@@ -420,6 +420,98 @@ A container that will lay-out it's children horizontally, one next to the other.
 
 When measured, it will take a size to fit all it's children.
 
+**Sample usage:**
+
+### Basic HBox usage
+
+HBox lays out the inner components horizontally from left to right:
+
+```xml
+<Form>
+  <HBox>
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="30" Height="40" BackgroundColor="blue" />
+  </HBox>
+</Form>
+```
+![HBox_snippet_1.png](assets/HBox_snippet_1.png)
+
+
+By default, the HBox will try to expand to accommodate it's all components. If it's smaller than required size, it will clip the components from the right:
+```xml
+<Form>
+  <HBox Width="85" Height="35">
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="30" Height="40" BackgroundColor="blue" />
+  </HBox>
+</Form>
+```
+![HBox_snippet_2.png](assets/HBox_snippet_2.png)
+
+
+If it is bigger than required size, it will lay the components as is:
+```xml
+<Form>
+  <HBox Width="200" Height="80">
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="30" Height="40" BackgroundColor="blue" />
+  </HBox>
+</Form>
+```
+![HBox_snippet_3.png](assets/HBox_snippet_3.png)
+
+
+The `ContentAlignment` allows to control horizontal alignment of the components, allowing to align them right as well:
+```xml
+<Form>
+  <HBox Width="200" Height="80" ContentAlignment="right" >
+    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="30" Height="40" BackgroundColor="blue" />
+  </HBox>
+</Form>
+```
+![HBox_snippet_4.png](assets/HBox_snippet_4.png)
+
+
+It honors components with `unlimited size`, distributing it evenly between all of them:
+```xml
+<Form>
+  <HBox Width="200" Height="80">
+    <Panel Width="*" Height="40" BackgroundColor="red" />
+    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="*" Height="40" BackgroundColor="blue" />
+  </HBox>
+</Form>
+```
+![HBox_snippet_5.png](assets/HBox_snippet_5.png)
+
+
+### Advanced HBox usage
+
+The distribution of components with `unlimited` size works the way that first the desired component size is obtained and only then any remaining space is distributed evenly between all participating components.
+In the sample below, each label has different width, but all of them are expanded by the same space:
+
+```xml
+<Form>
+  <HBox Width="200" Height="80">
+    <Panel Width="*" BackgroundColor="red">
+      <Label Text="Hello" Font="Calibri;20" TextColor="white" />
+    </Panel>
+    <Panel Width="*" BackgroundColor="green">
+      <Label Text="How are you?" Font="Calibri;20" TextColor="white" />
+    </Panel>
+    <Panel Width="*" BackgroundColor="blue">
+      <Label Text="Have a nice day!" Font="Calibri;20" TextColor="white" />
+    </Panel>
+  </HBox>
+</Form>
+```
+![HBox_snippet_6.png](assets/HBox_snippet_6.png)
+
 ### HBox members
 
 
