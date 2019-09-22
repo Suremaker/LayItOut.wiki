@@ -229,8 +229,10 @@ The `LineHeight` allow to control height of the line, where `1.0` is default fon
 ```xml
 <Form>
   <VBox Width="300">
-    <Label LineHeight="1.2" Font="Calibri;20" TextColor="green" Text="Hello friend, what's a beautiful day today, don't you agree?" />
-	<Label LineHeight="0.8" Font="Calibri;20" TextColor="blue" Text="Hello friend, what's a beautiful day today, don't you agree?" />
+    <Label LineHeight="1.2" Font="Calibri;20" TextColor="green"
+      Text="Hello friend, what's a beautiful day today, don't you agree?" />
+    <Label LineHeight="0.8" Font="Calibri;20" TextColor="blue"
+      Text="Hello friend, what's a beautiful day today, don't you agree?" />
   </VBox>
 </Form>
 ```
@@ -435,7 +437,7 @@ Finally, if panel dimensions are smaller than the sum of margin, border, padding
 
 Implements: `IWrappingComponent`
 
-A generic component that can have dimensions and specified alignment.
+Allows rendering a part of a bigger component in the smaller container.
 
 **Sample usage:**
 
@@ -613,6 +615,24 @@ Implements: `IContainer`
 A container that will lay-out it's children one on top of the other, where the last one would be on top.
 
 When measured, it will take a size to fit all it's children.
+
+**Sample usage:**
+
+This is a sample usage of stack:
+
+```xml
+<Form>
+  <Stack>
+    <Image Src="image.png" />
+    <Image Src="image.png" Width="120" Scaling="Uniform" Alignment="top left" />
+    <Image Src="image.png" Width="120" Scaling="Uniform" Alignment="top right" />
+    <Image Src="image.png" Width="120" Scaling="Uniform" Alignment="bottom left" />
+    <Image Src="image.png" Width="120" Scaling="Uniform" Alignment="bottom right" />
+    <Label Font="Calibri;100" TextColor="red" Text="Hi!" Alignment="center" />
+  </Stack>
+</Form>
+```
+![Stack_snippet_1.png](assets/Stack_snippet_1.png)
 
 ### Stack members
 
