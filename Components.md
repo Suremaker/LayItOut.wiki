@@ -140,6 +140,48 @@ An image component allowing to include images in the layout.
 
 When loaded via `FormLoader`, the images are resolved via `AssetLoader` instance.
 
+**Sample usage:**
+
+The simple allows to embed the image using it's original size:
+
+```xml
+<Form>
+  <Image Src="image.png" />
+</Form>
+```
+![Image_snippet_1.png](assets/Image_snippet_1.png)
+
+
+When `Width` or `Height` is specified, the image will be scaled (enlarged or shrunk) to fit to the specified dimensions:
+
+```xml
+<Form>
+  <Image Src="image.png" Width="40" Height="40" />
+</Form>
+```
+![Image_snippet_2.png](assets/Image_snippet_2.png)
+
+
+The `Scaling` attribute controls the scaling behaviour, allowing to decide if the image has to be:
+* scaled to fit the content (`Fill` value, which is default),
+* scaled with preserving aspect ratio (`Uniform`),
+* left as is (`None` option), which would lead to image being clipped from the bottom-right corner if get's too big.
+
+```xml
+<Form>
+  <VBox>
+    <Image Src="image.png" Scaling="Fill" Width="300" Height="300" />
+    <Image Src="image.png" Scaling="Uniform" Width="300" Height="300" />
+    <Image Src="image.png" Scaling="None" Width="300" Height="300" />
+  </VBox>
+</Form>
+```
+![Image_snippet_3.png](assets/Image_snippet_3.png)
+
+
+In order to clip image from other sides, please use [Viewport](#viewport).
+
+
 ### Image members
 
 
@@ -429,9 +471,9 @@ HBox lays out the inner components horizontally from left to right:
 ```xml
 <Form>
   <HBox>
-    <Panel Width="40" Height="40" BackgroundColor="red" />
-    <Panel Width="40" Height="30" BackgroundColor="green" />
-    <Panel Width="30" Height="40" BackgroundColor="blue" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
   </HBox>
 </Form>
 ```
@@ -442,9 +484,9 @@ By default, the HBox will try to expand to accommodate it's all components. If i
 ```xml
 <Form>
   <HBox Width="85" Height="35">
-    <Panel Width="40" Height="40" BackgroundColor="red" />
-    <Panel Width="40" Height="30" BackgroundColor="green" />
-    <Panel Width="30" Height="40" BackgroundColor="blue" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
   </HBox>
 </Form>
 ```
@@ -455,9 +497,9 @@ If it is bigger than required size, it will lay the components as is:
 ```xml
 <Form>
   <HBox Width="200" Height="80">
-    <Panel Width="40" Height="40" BackgroundColor="red" />
-    <Panel Width="40" Height="30" BackgroundColor="green" />
-    <Panel Width="30" Height="40" BackgroundColor="blue" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
   </HBox>
 </Form>
 ```
@@ -468,9 +510,9 @@ The `ContentAlignment` allows to control horizontal alignment of the components,
 ```xml
 <Form>
   <HBox Width="200" Height="80" ContentAlignment="right" >
-    <Panel Width="40" Height="40" BackgroundColor="red" />
-    <Panel Width="40" Height="30" BackgroundColor="green" />
-    <Panel Width="30" Height="40" BackgroundColor="blue" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
+    <Panel Width="40" Height="40" BackgroundColor="blue" />
   </HBox>
 </Form>
 ```
@@ -481,8 +523,8 @@ It honors components with `unlimited size`, distributing it evenly between all o
 ```xml
 <Form>
   <HBox Width="200" Height="80">
-    <Panel Width="*" Height="40" BackgroundColor="red" />
-    <Panel Width="40" Height="30" BackgroundColor="green" />
+    <Panel Width="*" Height="50" BackgroundColor="red" />
+    <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="*" Height="40" BackgroundColor="blue" />
   </HBox>
 </Form>
@@ -574,7 +616,7 @@ VBox lays out the inner components vertically from top to bottom:
 ```xml
 <Form>
   <VBox>
-    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
     <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="40" Height="40" BackgroundColor="blue" />
   </VBox>
@@ -587,7 +629,7 @@ By default, the VBox will try to expand to accommodate it's all components. If i
 ```xml
 <Form>
   <VBox Width="35" Height="85">
-    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
     <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="40" Height="40" BackgroundColor="blue" />
   </VBox>
@@ -600,7 +642,7 @@ If it is bigger than required size, it will lay the components as is:
 ```xml
 <Form>
   <VBox Width="80" Height="200">
-    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
     <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="40" Height="40" BackgroundColor="blue" />
   </VBox>
@@ -613,7 +655,7 @@ The `ContentAlignment` allows to control vertical alignment of the components, a
 ```xml
 <Form>
   <VBox Width="80" Height="200" ContentAlignment="bottom" >
-    <Panel Width="40" Height="40" BackgroundColor="red" />
+    <Panel Width="50" Height="50" BackgroundColor="red" />
     <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="40" Height="40" BackgroundColor="blue" />
   </VBox>
@@ -626,7 +668,7 @@ It honors components with `unlimited size`, distributing it evenly between all o
 ```xml
 <Form>
   <VBox Height="200">
-    <Panel Width="40" Height="*" BackgroundColor="red" />
+    <Panel Width="50" Height="*" BackgroundColor="red" />
     <Panel Width="30" Height="30" BackgroundColor="green" />
     <Panel Width="40" Height="*" BackgroundColor="blue" />
   </VBox>
