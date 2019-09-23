@@ -550,19 +550,6 @@ If it is bigger than required size, it will lay the components as is:
 ![HBox_snippet_3.png](assets/HBox_snippet_3.png)
 
 
-The `ContentAlignment` allows to control horizontal alignment of the components, allowing to align them right as well:
-```xml
-<Form>
-  <HBox Width="200" Height="80" ContentAlignment="right" >
-    <Panel Width="50" Height="50" BackgroundColor="red" />
-    <Panel Width="30" Height="30" BackgroundColor="green" />
-    <Panel Width="40" Height="40" BackgroundColor="blue" />
-  </HBox>
-</Form>
-```
-![HBox_snippet_4.png](assets/HBox_snippet_4.png)
-
-
 It honors components with `unlimited size`, distributing it evenly between all of them:
 ```xml
 <Form>
@@ -573,7 +560,7 @@ It honors components with `unlimited size`, distributing it evenly between all o
   </HBox>
 </Form>
 ```
-![HBox_snippet_5.png](assets/HBox_snippet_5.png)
+![HBox_snippet_4.png](assets/HBox_snippet_4.png)
 
 
 ### Advanced HBox usage
@@ -596,7 +583,7 @@ In the sample below, each label has different width, but all of them are expande
   </HBox>
 </Form>
 ```
-![HBox_snippet_6.png](assets/HBox_snippet_6.png)
+![HBox_snippet_5.png](assets/HBox_snippet_5.png)
 
 ### HBox members
 
@@ -604,7 +591,6 @@ In the sample below, each label has different width, but all of them are expande
 |Member|Type|Default value|Description|
 |--|--|--|--|
 |Alignment|[Alignment](Types#alignment)|`Top Left`|Component alignment. Used when component is given more space to lay-out than it's actual dimensions.|
-|ContentAlignment|[HorizontalAlignment](Types#horizontalalignment)|`Left`|Specifies how the block of child components should be aligned horizontally if together their total width is smaller than container width.|
 |Height|[SizeUnit](Types#sizeunit)|`-`|Component height. If **not set**, the minimum measure size will be used. If set to **unlimited**, component will expand to take all free space. It can be set to **absolute** size as well.|
 |Width|[SizeUnit](Types#sizeunit)|`-`|Component width. If **not set**, the minimum measure size will be used. If set to **unlimited**, component will expand to take all free space. It can be set to **absolute** size as well.|
 
@@ -769,19 +755,6 @@ If it is bigger than required size, it will lay the components as is:
 ![VBox_snippet_3.png](assets/VBox_snippet_3.png)
 
 
-The `ContentAlignment` allows to control vertical alignment of the components, allowing to align them bottom as well:
-```xml
-<Form>
-  <VBox Width="80" Height="200" ContentAlignment="bottom" >
-    <Panel Width="50" Height="50" BackgroundColor="red" />
-    <Panel Width="30" Height="30" BackgroundColor="green" />
-    <Panel Width="40" Height="40" BackgroundColor="blue" />
-  </VBox>
-</Form>
-```
-![VBox_snippet_4.png](assets/VBox_snippet_4.png)
-
-
 It honors components with `unlimited size`, distributing it evenly between all of them:
 ```xml
 <Form>
@@ -792,7 +765,7 @@ It honors components with `unlimited size`, distributing it evenly between all o
   </VBox>
 </Form>
 ```
-![VBox_snippet_5.png](assets/VBox_snippet_5.png)
+![VBox_snippet_4.png](assets/VBox_snippet_4.png)
 
 
 ### Advanced VBox usage
@@ -815,7 +788,7 @@ In the sample below, each label has different height, but all of them are expand
   </VBox>
 </Form>
 ```
-![VBox_snippet_6.png](assets/VBox_snippet_6.png)
+![VBox_snippet_5.png](assets/VBox_snippet_5.png)
 
 ### VBox members
 
@@ -823,7 +796,6 @@ In the sample below, each label has different height, but all of them are expand
 |Member|Type|Default value|Description|
 |--|--|--|--|
 |Alignment|[Alignment](Types#alignment)|`Top Left`|Component alignment. Used when component is given more space to lay-out than it's actual dimensions.|
-|ContentAlignment|[VerticalAlignment](Types#verticalalignment)|`Top`|Specifies how the block of child components should be aligned vertically if their total height is smaller than container height.|
 |Height|[SizeUnit](Types#sizeunit)|`-`|Component height. If **not set**, the minimum measure size will be used. If set to **unlimited**, component will expand to take all free space. It can be set to **absolute** size as well.|
 |Width|[SizeUnit](Types#sizeunit)|`-`|Component width. If **not set**, the minimum measure size will be used. If set to **unlimited**, component will expand to take all free space. It can be set to **absolute** size as well.|
 
